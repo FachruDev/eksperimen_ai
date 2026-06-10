@@ -1,0 +1,101 @@
+/* Arena Layout */
+.arena-layout {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--glass-border);
+}
+
+.arena-setup {
+  width: 350px;
+  border-right: 1px solid var(--glass-border);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+.arena-chat {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 20, 25, 1) 0%, rgba(10, 10, 15, 1) 100%);
+  position: relative;
+}
+
+.arena-chat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.03) 75%, rgba(255, 255, 255, 0.03) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.03) 75%, rgba(255, 255, 255, 0.03) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.message.fighter-1 {
+  align-self: flex-start;
+  max-width: 80%;
+}
+
+.message.fighter-2 {
+  align-self: flex-end;
+  max-width: 80%;
+}
+
+.arena-bubble {
+  padding: 20px 24px;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.message.fighter-1 .arena-bubble {
+  background: rgba(59, 130, 246, 0.1);
+  border-left: 4px solid #3b82f6;
+}
+
+.message.fighter-2 .arena-bubble {
+  background: rgba(239, 68, 68, 0.1);
+  border-right: 4px solid #ef4444;
+}
+
+/* Animations */
+.token-burner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+@keyframes flicker {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.flame-animate {
+  animation: flicker 0.3s infinite alternate;
+}
+
+.typing-indicator .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  margin-right: 4px;
+  animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator .dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}

@@ -1,0 +1,206 @@
+.court-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.court-split-layout {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+/* Left Side: Trial Log */
+.court-log-side {
+  width: 400px;
+  min-width: 400px;
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 24px;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.court-textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: var(--text-color);
+  padding: 12px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+}
+
+.court-run-btn {
+  width: 100%;
+  margin-top: 16px;
+  background: linear-gradient(135deg, #b45309, #78350f);
+  box-shadow: 0 4px 15px rgba(180, 83, 9, 0.3);
+  padding: 16px;
+  font-size: 1.05rem;
+}
+
+.court-run-btn:hover {
+  background: linear-gradient(135deg, #92400e, #451a03);
+}
+
+.court-transcript {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.transcript-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 8px;
+}
+
+.court-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.court-msg.system {
+  align-items: center;
+  font-style: italic;
+  font-size: 0.85rem;
+  margin: 8px 0;
+}
+
+.court-msg-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.court-msg-body {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-left: 3px solid transparent;
+}
+
+.court-msg.prosecutor .court-msg-body { border-left-color: #ef4444; }
+.court-msg.defense .court-msg-body { border-left-color: #3b82f6; }
+.court-msg.judge .court-msg-body { border-left-color: #eab308; background: rgba(234, 179, 8, 0.1); }
+
+/* Right Side: Jury Grid */
+.court-jury-side {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: radial-gradient(circle at top right, rgba(234, 179, 8, 0.05) 0%, transparent 60%);
+  overflow-y: auto;
+}
+
+.jury-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.jury-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.jury-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--glass-border);
+}
+
+.jury-card.guilty {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+}
+
+.jury-card.not-guilty {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+}
+
+.jury-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jury-avatar {
+  font-size: 1.8rem;
+  background: rgba(0,0,0,0.3);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.jury-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.jury-role {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.jury-card-body {
+  background: rgba(0,0,0,0.2);
+  padding: 12px;
+  border-radius: 8px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jury-vote {
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.text-danger { color: #ef4444; }
+.text-success { color: #10b981; }
+
+.jury-reason {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .court-split-layout {
+    flex-direction: column;
+  }
+  .court-log-side {
+    width: 100%;
+    min-width: 100%;
+    height: 50vh;
+    border-right: none;
+    border-bottom: 2px solid var(--glass-border);
+  }
+}

@@ -1,0 +1,126 @@
+.raw-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.raw-split-layout {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--glass-border);
+}
+
+.raw-chat-side {
+  width: 45%;
+  min-width: 350px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 0;
+}
+
+.raw-chat-header {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.3);
+}
+
+.raw-messages-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.raw-log-side {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0d1117; /* GitHub Dark like */
+}
+
+.log-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #30363d;
+}
+
+.log-panel:last-child {
+  border-bottom: none;
+}
+
+.log-panel-header {
+  background: #161b22;
+  padding: 8px 16px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #8b949e;
+  border-bottom: 1px solid #30363d;
+}
+
+.json-viewer {
+  flex-grow: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: #c9d1d9;
+  background: transparent;
+  line-height: 1.5;
+}
+
+.metric-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.1);
+}
+
+.metric-badge.success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.metric-badge.error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.metric-badge.tokens {
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+}
+
+/* Responsiveness for Split Screen */
+@media (max-width: 1024px) {
+  .raw-split-layout {
+    flex-direction: column;
+  }
+  
+  .raw-chat-side {
+    width: 100%;
+    height: 50vh;
+    border-right: none;
+    border-bottom: 2px solid var(--primary-color);
+  }
+  
+  .raw-log-side {
+    height: 50vh;
+  }
+}
